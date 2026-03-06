@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --shadow-glass-panel: 0 8px 32px 0 rgba(0,0,0,0.1);
+  --shadow-glass-card: 0 4px 24px -1px rgba(0,0,0,0.1);
+  --shadow-glass-button: 0 0 20px rgba(14,165,233,0.3);
+}
+
+.dark {
+  --shadow-glass-panel: 0 8px 32px 0 rgba(0,0,0,0.5);
+  --shadow-glass-card: 0 4px 24px -1px rgba(0,0,0,0.4);
+  --shadow-glass-button: 0 0 20px rgba(34,197,94,0.3);
+}
+
+@utility glass-panel {
+  @apply backdrop-blur-[24px] border border-sky-200/50 dark:border-green-500/20 rounded-3xl relative overflow-hidden shadow-[var(--shadow-glass-panel)] transition-colors duration-500;
+  background-color: rgba(255, 255, 255, 0.7);
+}
+.dark .glass-panel {
+  background-color: rgba(10, 15, 10, 0.6);
+}
+
+.glass-card {
+  @apply backdrop-blur-[16px] border border-sky-200/50 dark:border-green-500/10 rounded-2xl transition-all duration-300 shadow-[var(--shadow-glass-card)];
+  background-color: rgba(255, 255, 255, 0.5);
+}
+.dark .glass-card {
+  background-color: rgba(15, 25, 15, 0.5);
+}
+
+.glass-card:hover {
+  @apply border-sky-400/50 dark:border-green-400/40;
+  background-color: rgba(255, 255, 255, 0.9);
+}
+.dark .glass-card:hover {
+  background-color: rgba(20, 35, 20, 0.7);
+}
+
+@utility glass-button {
+  @apply bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 
+         dark:from-green-600/90 dark:to-emerald-500/90 dark:hover:from-green-500 dark:hover:to-emerald-400
+         text-white backdrop-blur-md border border-white/20 transition-all duration-300 rounded-xl px-6 py-3 font-semibold tracking-wide shadow-[var(--shadow-glass-button)];
+}
+
+@utility text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-sky-500 via-blue-500 to-indigo-500 
+         dark:from-green-400 dark:via-emerald-400 dark:to-teal-400;
+}
+
+
+body {
+  margin: 0;
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  @apply bg-[#f0f9ff] text-slate-800 dark:bg-[#050a05] dark:text-slate-200 transition-colors duration-500;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.bg-radial-theme {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(14, 165, 233, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(59, 130, 246, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.05) 0%, transparent 50%);
+  transition: all 0.5s ease;
+}
+
+.dark .bg-radial-theme {
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(34, 197, 94, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(20, 184, 166, 0.05) 0%, transparent 50%);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-slate-200 dark:bg-black/30;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-400/50 dark:bg-white/20 rounded-md;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-500/50 dark:bg-white/30;
+}
